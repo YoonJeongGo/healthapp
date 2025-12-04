@@ -1,0 +1,73 @@
+export const ALL_EXERCISES = [
+  // 가슴 10
+  { id: "chest_bench_press", part: "가슴", name: "벤치프레스" },
+  { id: "chest_incline_bench", part: "가슴", name: "인클라인 벤치프레스" },
+  { id: "chest_dumbbell_fly", part: "가슴", name: "덤벨 플라이" },
+  { id: "chest_dips", part: "가슴", name: "딥스" },
+  { id: "chest_decline_bench", part: "가슴", name: "디클라인 벤치프레스" },
+  { id: "chest_pushup", part: "가슴", name: "푸쉬업" },
+  { id: "chest_machine_press", part: "가슴", name: "체스트 프레스 머신" },
+  { id: "chest_cable_crossover", part: "가슴", name: "케이블 크로스오버" },
+  { id: "chest_incline_dumbbell_fly", part: "가슴", name: "인클라인 덤벨 플라이" },
+  { id: "chest_pec_deck_fly", part: "가슴", name: "펙덱 플라이" },
+
+  // 하체 10
+  { id: "lower_squat", part: "하체", name: "스쿼트" },
+  { id: "lower_leg_press", part: "하체", name: "레그 프레스" },
+  { id: "lower_lunge", part: "하체", name: "런지" },
+  { id: "lower_leg_extension", part: "하체", name: "레그 익스텐션" },
+  { id: "lower_leg_curl", part: "하체", name: "레그 컬" },
+  { id: "lower_bulgarian_split_squat", part: "하체", name: "불가리안 스플릿 스쿼트" },
+  { id: "lower_hip_thrust", part: "하체", name: "힙 쓰러스트" },
+  { id: "lower_deadlift", part: "하체", name: "데드리프트" },
+  { id: "lower_step_up", part: "하체", name: "스텝업" },
+  { id: "lower_calf_raise", part: "하체", name: "카프 레이즈" },
+
+  // 어깨 10
+  { id: "shoulder_shoulder_press", part: "어깨", name: "숄더 프레스" },
+  { id: "shoulder_db_shoulder_press", part: "어깨", name: "덤벨 숄더 프레스" },
+  { id: "shoulder_lateral_raise", part: "어깨", name: "사이드 레터럴 레이즈" },
+  { id: "shoulder_front_raise", part: "어깨", name: "프론트 레이즈" },
+  { id: "shoulder_rear_delt_fly", part: "어깨", name: "리어 델트 플라이" },
+  { id: "shoulder_upright_row", part: "어깨", name: "업라이트 로우" },
+  { id: "shoulder_arnold_press", part: "어깨", name: "아놀드 프레스" },
+  { id: "shoulder_barbell_ohp", part: "어깨", name: "바벨 오버헤드 프레스" },
+  { id: "shoulder_cable_lateral_raise", part: "어깨", name: "케이블 레터럴 레이즈" },
+  { id: "shoulder_smith_press", part: "어깨", name: "스미스 머신 숄더 프레스" },
+
+  // 등 10
+  { id: "back_barbell_row", part: "등", name: "바벨로우" },
+  { id: "back_cable_row", part: "등", name: "케이블 로우" },
+  { id: "back_inverted_row", part: "등", name: "인버티드 로우" },
+  { id: "back_face_pull", part: "등", name: "페이스풀" },
+  { id: "back_hyperextension", part: "등", name: "백 익스텐션" },
+  { id: "back_lat_pulldown", part: "등", name: "랫 풀다운" },
+  { id: "back_one_arm_db_row", part: "등", name: "원암 덤벨로우" },
+  { id: "back_pullup", part: "등", name: "풀업" },
+  { id: "back_seated_row", part: "등", name: "시티드 로우" },
+  { id: "back_tbar_row", part: "등", name: "T-바 로우" },
+
+  // 팔 10
+  { id: "arm_barbell_curl", part: "팔", name: "바벨 컬" },
+  { id: "arm_dumbbell_alt_curl", part: "팔", name: "덤벨 얼터네이트 컬" },
+  { id: "arm_hammer_curl", part: "팔", name: "해머 컬" },
+  { id: "arm_preacher_curl", part: "팔", name: "프리처 컬" },
+  { id: "arm_concentration_curl", part: "팔", name: "컨센트레이션 컬" },
+  { id: "arm_triceps_pushdown", part: "팔", name: "트라이셉스 푸쉬다운" },
+  { id: "arm_triceps_kickback", part: "팔", name: "트라이셉스 킥백" },
+  { id: "arm_close_grip_bench", part: "팔", name: "클로즈 그립 벤치프레스" },
+  { id: "arm_overhead_triceps_ext", part: "팔", name: "오버헤드 트라이셉스 익스텐션" },
+  { id: "arm_dips", part: "팔", name: "딥스(팔)" },
+
+  // 전신 10
+  { id: "full_deadlift", part: "전신", name: "데드리프트" },
+  { id: "full_clean_and_press", part: "전신", name: "클린 앤 프레스" },
+  { id: "full_snatch", part: "전신", name: "스내치" },
+  { id: "full_burpee_test", part: "전신", name: "버피 테스트" },
+  { id: "full_kettlebell_swing", part: "전신", name: "케틀벨 스윙" },
+  { id: "full_mountain_climber", part: "전신", name: "마운틴 클라이머" },
+  { id: "full_squat_to_press", part: "전신", name: "스쿼트 투 프레스" },
+  { id: "full_stepup_to_knee_raise", part: "전신", name: "스텝업 투 니레이즈" },
+  { id: "full_pushup_to_row", part: "전신", name: "푸쉬업 투 로우" },
+  { id: "full_plank_to_pushup", part: "전신", name: "플랭크 투 푸쉬업" },
+];

@@ -1,0 +1,8 @@
+{
+  "dependencies": {
+    "@plasmicapp/react-web": "^0.2.405"
+  },
+  "scripts": {
+    "start": "vite --open"
+  }
+}
