@@ -1,8 +1,8 @@
 {
   "rewrites": [
     {
-      "source": "/api/(.*)",
-      "destination": "https://healthapp-1gtj.onrender.com/api/$1"
+      "source": "/api/:path*",
+      "destination": "https://healthapp-1gtj.onrender.com/api/:path*"
     }
   ]
 }
