@@ -1,3 +1,4 @@
+// src/App.js
 import React, { useState } from "react";
 import "./App.css";
 
@@ -5,7 +6,7 @@ import "./App.css";
 function normalizeBirth(input) {
   if (!input) return null;
   const s = String(input).replace(/[^0-9]/g, "");
-  if (s.length === 8) return `${s.slice(0,4)}-${s.slice(4,6)}-${s.slice(6,8)}`;
+  if (s.length === 8) return `${s.slice(0, 4)}-${s.slice(4, 6)}-${s.slice(6, 8)}`;
   return input; // 이미 YYYY-MM-DD 형태면 그대로
 }
 
@@ -79,18 +80,16 @@ function RegisterPage() {
     if (!nickname) return alert("닉네임을 입력하세요.");
     try {
       setCheckingNick(true);
-      const r = await fetch(
-        `http://localhost:8080/api/auth/check-nickname?nickname=${encodeURIComponent(
-          nickname
-        )}`
-      );
+      const r = await fetch(`/api/auth/check-nickname?nickname=${encodeURIComponent(nickname)}`, {
+        credentials: "include",
+      });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const j = await r.json(); // { available: boolean }
       setNickAvail(!!j.available);
     } catch (e) {
       console.error(e);
       setNickAvail(null);
-      alert("닉네임 중복확인 중 오류가 발생했습니다. (서버 실행 여부 확인)");
+      alert("닉네임 중복확인 중 오류가 발생했습니다.");
     } finally {
       setCheckingNick(false);
     }
@@ -102,18 +101,16 @@ function RegisterPage() {
     if (!username) return alert("아이디를 입력하세요.");
     try {
       setCheckingId(true);
-      const r = await fetch(
-        `http://localhost:8080/api/auth/check-username?username=${encodeURIComponent(
-          username
-        )}`
-      );
+      const r = await fetch(`/api/auth/check-username?username=${encodeURIComponent(username)}`, {
+        credentials: "include",
+      });
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
       const j = await r.json(); // { available: boolean }
       setIdAvail(!!j.available);
     } catch (e) {
       console.error(e);
       setIdAvail(null);
-      alert("아이디 중복확인 중 오류가 발생했습니다. (서버 실행 여부 확인)");
+      alert("아이디 중복확인 중 오류가 발생했습니다.");
     } finally {
       setCheckingId(false);
     }
@@ -135,7 +132,7 @@ function RegisterPage() {
       name: form.name?.trim() || null,
       nickname: form.nickname?.trim() || null,
       username: form.username?.trim(),
-      password: form.password, // 데모: 평문 (실서비스는 서버에서 해시)
+      password: form.password,
       gender: form.gender || "MALE",
       birth: normalizeBirth(form.birth),
       height: form.height ? Number(form.height) : null,
@@ -144,15 +141,17 @@ function RegisterPage() {
 
     try {
       setSubmitting(true);
-      const r = await fetch("http://localhost:8080/api/auth/register", {
+      const r = await fetch("/api/auth/register", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
+        credentials: "include",
         body: JSON.stringify(payload),
       });
       if (!r.ok) {
-        const msg = await r.text();
+        const msg = await r.text().catch(() => "");
         throw new Error(`회원가입 실패: ${r.status} ${msg}`);
       }
+
       // 성공 → 다음 화면
       window.location.href = "/reasons";
     } catch (err) {
@@ -204,50 +203,19 @@ function RegisterPage() {
         {idAvail === false && <div className="msg bad">사용할 수 없는 아이디입니다.</div>}
 
         <label className="label">비밀번호</label>
-        <input
-          className="input"
-          type="password"
-          name="password"
-          value={form.password}
-          onChange={onChange}
-        />
+        <input className="input" type="password" name="password" value={form.password} onChange={onChange} />
 
         <label className="label">비밀번호 확인</label>
-        <input
-          className="input"
-          type="password"
-          name="confirm"
-          value={form.confirm}
-          onChange={onChange}
-        />
-        {form.confirm &&
-          (pwMatch ? (
-            <div className="msg ok">일치합니다.</div>
-          ) : (
-            <div className="msg bad">비밀번호가 일치하지 않습니다.</div>
-          ))}
+        <input className="input" type="password" name="confirm" value={form.confirm} onChange={onChange} />
+        {form.confirm && (pwMatch ? <div className="msg ok">일치합니다.</div> : <div className="msg bad">비밀번호가 일치하지 않습니다.</div>)}
 
         <label className="label">성별</label>
         <div className="radios">
           <label>
-            <input
-              type="radio"
-              name="gender"
-              value="MALE"
-              checked={form.gender === "MALE"}
-              onChange={onChange}
-            />{" "}
-            남성
+            <input type="radio" name="gender" value="MALE" checked={form.gender === "MALE"} onChange={onChange} /> 남성
           </label>
           <label>
-            <input
-              type="radio"
-              name="gender"
-              value="FEMALE"
-              checked={form.gender === "FEMALE"}
-              onChange={onChange}
-            />{" "}
-            여성
+            <input type="radio" name="gender" value="FEMALE" checked={form.gender === "FEMALE"} onChange={onChange} /> 여성
           </label>
         </div>
 
@@ -261,29 +229,13 @@ function RegisterPage() {
         />
 
         <label className="label">키(cm)</label>
-        <input
-          className="input"
-          type="number"
-          name="height"
-          value={form.height}
-          onChange={onChange}
-        />
+        <input className="input" type="number" name="height" value={form.height} onChange={onChange} />
 
         <label className="label">몸무게(kg)</label>
-        <input
-          className="input"
-          type="number"
-          name="weight"
-          value={form.weight}
-          onChange={onChange}
-        />
+        <input className="input" type="number" name="weight" value={form.weight} onChange={onChange} />
 
         <div className="actions">
-          <button
-            className="submit"
-            type="submit"
-            disabled={submitting || !form.name || !form.username || !form.password || !pwMatch}
-          >
+          <button className="submit" type="submit" disabled={submitting || !form.name || !form.username || !form.password || !pwMatch}>
             {submitting ? "저장중..." : "다음단계"}
           </button>
         </div>
