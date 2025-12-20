@@ -11,23 +11,26 @@ export default function LoginPage({ push }) {
     e.preventDefault();
     setErr(null);
     setLoading(true);
+
     try {
-      const res = await fetch("http://localhost:8080/api/auth/login", {
+      // ✅ 배포/로컬 공통: 무조건 상대경로 /api 사용 (Vercel rewrite 타게)
+      const res = await fetch("/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include", //  세션 쿠키 받기
+        credentials: "include", // 세션 쿠키 받기
         body: JSON.stringify({ username, password }),
       });
+
       if (!res.ok) {
         const data = await res.json().catch(() => ({}));
         throw new Error(data.message || "로그인 실패");
       }
+
       const me = await res.json();
-      // 필요시 로컬에도 보관
       localStorage.setItem("me", JSON.stringify(me));
       push("/"); // 메인으로
     } catch (e) {
-      setErr(e.message);
+      setErr(e.message || "로그인 실패");
     } finally {
       setLoading(false);
     }
@@ -58,7 +61,4 @@ export default function LoginPage({ push }) {
         <button type="submit" disabled={loading} style={{ width: "100%", padding: 10 }}>
           {loading ? "로그인 중..." : "로그인"}
         </button>
-      </form>
-    </div>
-  );
-}
+      <
