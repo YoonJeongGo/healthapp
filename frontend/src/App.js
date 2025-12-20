@@ -76,7 +76,8 @@ function recommend(type, part) {
 
   const tweak = {
     hypertrophy: (arr) => arr.map((n) => n.replace(/$/, "")), // 8~12회 영역 가정
-    endurance: (arr) => (part === "전신" ? arr : ["버피", "마운틴 클라이머", "스쿼트", "푸쉬업", "로잉 머신 10분"]),
+    endurance: (arr) =>
+      part === "전신" ? arr : ["버피", "마운틴 클라이머", "스쿼트", "푸쉬업", "로잉 머신 10분"],
     strength: (arr) => arr.map((n) => n.replace(/$/, "(고중량 3~5회)")),
     sculpt: (arr) => arr.map((n) => n.replace(/$/, "(펌핑 12~15회)")),
   };
@@ -318,7 +319,17 @@ function RegisterPage({ push }) {
       setCheckingNick(true);
       const r = await fetch(`/api/auth/check-nickname?nickname=${encodeURIComponent(nickname)}`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json();
+
+      // ✅ 여기만 수정: JSON이 아닐 때(HTML 등) 터지지 않게 방어
+      const text = await r.text();
+      let j;
+      try {
+        j = JSON.parse(text);
+      } catch {
+        console.error("check-nickname 응답이 JSON이 아님:", text);
+        throw new Error("닉네임 중복확인 응답이 JSON이 아닙니다.");
+      }
+
       setNickAvail(!!j.available);
     } catch (e) {
       console.error(e);
@@ -335,7 +346,17 @@ function RegisterPage({ push }) {
       setCheckingId(true);
       const r = await fetch(`/api/auth/check-username?username=${encodeURIComponent(username)}`);
       if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      const j = await r.json();
+
+      // ✅ 여기만 수정: JSON이 아닐 때(HTML 등) 터지지 않게 방어
+      const text = await r.text();
+      let j;
+      try {
+        j = JSON.parse(text);
+      } catch {
+        console.error("check-username 응답이 JSON이 아님:", text);
+        throw new Error("아이디 중복확인 응답이 JSON이 아닙니다.");
+      }
+
       setIdAvail(!!j.available);
     } catch (e) {
       console.error(e);
