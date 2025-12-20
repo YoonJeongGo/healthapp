@@ -1,11 +1,14 @@
-# 1) build stage
-FROM eclipse-temurin:17-jdk AS build
+# 1) build stage (mvnw 안 씀)
+FROM maven:3.9.9-eclipse-temurin-17 AS build
 WORKDIR /app
-COPY . .
 
-# Windows(CRLF) -> Linux(LF) 정리 + 실행
-RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
-RUN bash ./mvnw clean package -DskipTests
+# 캐시 최적화: pom 먼저 복사 후 의존성 다운로드
+COPY pom.xml ./
+RUN mvn -B -DskipTests dependency:go-offline
+
+# 소스 복사 후 빌드
+COPY src ./src
+RUN mvn -B -DskipTests package
 
 # 2) run stage
 FROM eclipse-temurin:17-jre
