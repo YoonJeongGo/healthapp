@@ -15,7 +15,7 @@ export default function LoginPage({ push }) {
       const res = await fetch("http://localhost:8080/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        credentials: "include", // ★ 세션 쿠키 받기
+        credentials: "include", //  세션 쿠키 받기
         body: JSON.stringify({ username, password }),
       });
       if (!res.ok) {
