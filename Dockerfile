@@ -2,8 +2,10 @@
 FROM eclipse-temurin:17-jdk AS build
 WORKDIR /app
 COPY . .
-RUN chmod +x mvnw
-RUN ./mvnw clean package -DskipTests
+
+# Windows(CRLF) -> Linux(LF) 정리 + 실행
+RUN sed -i 's/\r$//' mvnw && chmod +x mvnw
+RUN bash ./mvnw clean package -DskipTests
 
 # 2) run stage
 FROM eclipse-temurin:17-jre
